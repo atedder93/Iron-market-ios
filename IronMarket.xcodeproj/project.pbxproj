@@ -61,6 +61,19 @@
 		F46B2A26E73E3C2C27784F2D /* SupabaseAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 570E946BEE8F7ED7C84CFDDB /* SupabaseAPIClient.swift */; };
 		F561F659C7CA2CB0EA967EDA /* rpc_listings_within_radius.json in Resources */ = {isa = PBXBuildFile; fileRef = EDFE280DD459452A2AECAC7F /* rpc_listings_within_radius.json */; };
 		FD037C8C6EDB3598D1447283 /* LocationFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE831D9431FD3FA2DDE4EC5 /* LocationFilterSheet.swift */; };
+
+		A1D35A4F6B55E4EB8F6B1E4F /* ListingDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01477B5C0C96F829FE1F5A9 /* ListingDraft.swift */; };
+		48F4C4094734C3D3FC325DC7 /* ListingUploadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D97ABEC24CFCC53F0449C8 /* ListingUploadService.swift */; };
+		22F0FA6CB324FE50980E5494 /* SellerListingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 179878868CBBFC315DA3EE7A /* SellerListingRepository.swift */; };
+		B52CA3B35CA7D17243C59B6A /* ListingGeocoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 790B786F69106E02843D0CD4 /* ListingGeocoder.swift */; };
+		440693D3BA8367D993E39234 /* CreateListingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C56907C83F2376E2569B93 /* CreateListingStore.swift */; };
+		9B8D2EE560E655409EAA185A /* MyListingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F563E29F633D6025A097EFEE /* MyListingsStore.swift */; };
+		8CCD743BDF0B329362F22A56 /* CreateListingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B64493241280B27984B9E6B /* CreateListingView.swift */; };
+		8378A8B7C78F1A673F51BBEF /* MyListingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBB7418AA8B2AE35A06C236 /* MyListingsView.swift */; };
+		9DA1DE268CA54000FE5A0921 /* CreateListingValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1D5D43DB359255AF8C526A /* CreateListingValidationTests.swift */; };
+		3EF84BE63CE0C52CFFA4C427 /* ListingUploadPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B9B3FA6F1CD45BAE0C5351 /* ListingUploadPathTests.swift */; };
+		741B402B4A82897777924EFB /* CreateListingStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFDF8E0B26ABB17A1EAC122C /* CreateListingStoreTests.swift */; };
+		1712FC75BA8B765025C295CA /* MyListingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35217545C7EC71BA69D0AA7 /* MyListingsStoreTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -131,6 +144,19 @@
 		FE59199432D21A7F3BBA3641 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
 		FE69463B77B9B5B88F94CA89 /* MessagingStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagingStoreTests.swift; sourceTree = "<group>"; };
 		"TEMP_A053FF9D-4EB3-4D93-8049-40C008831245" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+
+		C01477B5C0C96F829FE1F5A9 /* ListingDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingDraft.swift; sourceTree = "<group>"; };
+		63D97ABEC24CFCC53F0449C8 /* ListingUploadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingUploadService.swift; sourceTree = "<group>"; };
+		179878868CBBFC315DA3EE7A /* SellerListingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SellerListingRepository.swift; sourceTree = "<group>"; };
+		790B786F69106E02843D0CD4 /* ListingGeocoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingGeocoder.swift; sourceTree = "<group>"; };
+		C3C56907C83F2376E2569B93 /* CreateListingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateListingStore.swift; sourceTree = "<group>"; };
+		F563E29F633D6025A097EFEE /* MyListingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyListingsStore.swift; sourceTree = "<group>"; };
+		3B64493241280B27984B9E6B /* CreateListingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateListingView.swift; sourceTree = "<group>"; };
+		7CBB7418AA8B2AE35A06C236 /* MyListingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyListingsView.swift; sourceTree = "<group>"; };
+		AD1D5D43DB359255AF8C526A /* CreateListingValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateListingValidationTests.swift; sourceTree = "<group>"; };
+		10B9B3FA6F1CD45BAE0C5351 /* ListingUploadPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingUploadPathTests.swift; sourceTree = "<group>"; };
+		CFDF8E0B26ABB17A1EAC122C /* CreateListingStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateListingStoreTests.swift; sourceTree = "<group>"; };
+		F35217545C7EC71BA69D0AA7 /* MyListingsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyListingsStoreTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -165,10 +191,14 @@
 			isa = PBXGroup;
 			children = (
 				D397C9B61D87B1A622A10FD7 /* AuthSessionTests.swift */,
+				AD1D5D43DB359255AF8C526A /* CreateListingValidationTests.swift */,
+				CFDF8E0B26ABB17A1EAC122C /* CreateListingStoreTests.swift */,
 				008020C921F03FB0864C51A5 /* DistanceCalculatorTests.swift */,
 				EF2DADEA92193CCF3CC84E33 /* FavoritesStoreTests.swift */,
 				DC817C7A1A4E239DFAE653E8 /* ListingFilterTests.swift */,
+				10B9B3FA6F1CD45BAE0C5351 /* ListingUploadPathTests.swift */,
 				FE69463B77B9B5B88F94CA89 /* MessagingStoreTests.swift */,
+				F35217545C7EC71BA69D0AA7 /* MyListingsStoreTests.swift */,
 				AD62E543C99DBB43A29E798C /* PriceFormatterTests.swift */,
 				4225A4A6CE8CE83F80DE1A81 /* SupabaseDecodingTests.swift */,
 				D11499B3FA01DA13C53A6E6D /* Fixtures */,
@@ -213,15 +243,20 @@
 			children = (
 				4751E2DD3CF6C94038ED4B5C /* AuthService.swift */,
 				17478935C5B91003F2905D52 /* AuthStore.swift */,
+				C3C56907C83F2376E2569B93 /* CreateListingStore.swift */,
 				CE3CDB635CF3183DA1A15D0D /* DistanceCalculator.swift */,
 				7F789603E44EA6E0D3C5BC5D /* FavoritesRepository.swift */,
 				E670B2E9ED89ABB99F694E0C /* FavoritesStore.swift */,
+				790B786F69106E02843D0CD4 /* ListingGeocoder.swift */,
 				E4E192A2988EFEBA6139C137 /* ListingRepository.swift */,
+				63D97ABEC24CFCC53F0449C8 /* ListingUploadService.swift */,
 				CC88214A90DAD75A7FF6AF0B /* LocationManager.swift */,
 				A357E531A7CC0373383D81FB /* MessagingRepository.swift */,
 				2717E84FCF090BF8BB5DB58C /* MessagingStore.swift */,
 				732261D8988BECC0B7DF49C6 /* MockListingRepository.swift */,
+				F563E29F633D6025A097EFEE /* MyListingsStore.swift */,
 				21D92E2067227E6E72159462 /* ProfileRepository.swift */,
+				179878868CBBFC315DA3EE7A /* SellerListingRepository.swift */,
 				780834DB06C5A45C6863A43C /* SessionStore.swift */,
 				570E946BEE8F7ED7C84CFDDB /* SupabaseAPIClient.swift */,
 				B1DF3F5FB11E740D7335B736 /* SupabaseConfig.swift */,
@@ -246,9 +281,11 @@
 			children = (
 				BA2E6AB54B8D3869BE9AFA81 /* Account */,
 				76B0505FEF860C7F7E839C8C /* Browse */,
+				3369EE334981D9274E2201B2 /* CreateListing */,
 				2F70497CB9EC44D6E7EE03DB /* Favorites */,
 				D1EB95709EBAADCB7DD07E91 /* ListingDetail */,
 				1A95224482C54D3690C53239 /* Messaging */,
+				D48BCA6899C4DEFAF40F98D7 /* MyListings */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -271,6 +308,7 @@
 				C933231ABF7DEF8C5146E097 /* Category.swift */,
 				9F2B2A5AC194BA97945CDADE /* Conversation.swift */,
 				BADF499E4D4DB381C65913E2 /* Listing.swift */,
+				C01477B5C0C96F829FE1F5A9 /* ListingDraft.swift */,
 				369387D0D9AC75FA7EA083FD /* ListingFilter.swift */,
 				FE59199432D21A7F3BBA3641 /* UserProfile.swift */,
 			);
@@ -322,6 +360,23 @@
 				"TEMP_A053FF9D-4EB3-4D93-8049-40C008831245" /* Config.xcconfig */,
 			);
 			path = "Iron-market-ios";
+			sourceTree = "<group>";
+		};
+
+		3369EE334981D9274E2201B2 /* CreateListing */ = {
+			isa = PBXGroup;
+			children = (
+				3B64493241280B27984B9E6B /* CreateListingView.swift */,
+			);
+			path = CreateListing;
+			sourceTree = "<group>";
+		};
+		D48BCA6899C4DEFAF40F98D7 /* MyListings */ = {
+			isa = PBXGroup;
+			children = (
+				7CBB7418AA8B2AE35A06C236 /* MyListingsView.swift */,
+			);
+			path = MyListings;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -438,6 +493,8 @@
 				6CCB6D4030A974B2E8D79E57 /* BrowseView.swift in Sources */,
 				DE7011659C49F493C7F2C36D /* BrowseViewModel.swift in Sources */,
 				2A84AF6B27D56D9319811156 /* Category.swift in Sources */,
+				440693D3BA8367D993E39234 /* CreateListingStore.swift in Sources */,
+				8CCD743BDF0B329362F22A56 /* CreateListingView.swift in Sources */,
 				B94421462B0D57F8AC729412 /* Conversation.swift in Sources */,
 				4745B7FA3016FF3C8A9EC550 /* ConversationThreadView.swift in Sources */,
 				E06F56A3593E48E9DCE4C1D8 /* DistanceCalculator.swift in Sources */,
@@ -450,18 +507,24 @@
 				0F6ABA39E8CDFF06F4995CC3 /* IronMarketApp.swift in Sources */,
 				DE2A44BB6D884527F30DA86E /* Listing.swift in Sources */,
 				6A4428D463EEDCEDD2A554CC /* ListingCardView.swift in Sources */,
+				A1D35A4F6B55E4EB8F6B1E4F /* ListingDraft.swift in Sources */,
 				A37860D7419E173E91454E31 /* ListingDetailView.swift in Sources */,
 				4AC9ED85B4A3AD5A17CE5BA6 /* ListingFilter.swift in Sources */,
+				B52CA3B35CA7D17243C59B6A /* ListingGeocoder.swift in Sources */,
 				BB734C8283BF0E3725D006AB /* ListingRepository.swift in Sources */,
+				48F4C4094734C3D3FC325DC7 /* ListingUploadService.swift in Sources */,
 				FD037C8C6EDB3598D1447283 /* LocationFilterSheet.swift in Sources */,
 				569256296DF4FA5343AD9F2C /* LocationManager.swift in Sources */,
 				EABB901086A5EFC9FD275B76 /* MessagesView.swift in Sources */,
 				4FFA6331132027AB0CC573DA /* MessagingRepository.swift in Sources */,
 				C3B7011083F2B5B75BA70773 /* MessagingStore.swift in Sources */,
 				3E598BC319EEE1556AD99B72 /* MockListingRepository.swift in Sources */,
+				9B8D2EE560E655409EAA185A /* MyListingsStore.swift in Sources */,
+				8378A8B7C78F1A673F51BBEF /* MyListingsView.swift in Sources */,
 				CA9D1E56768EBE96C75F3130 /* PriceFormatter.swift in Sources */,
 				59E461A2559F3AD1CE28C1E8 /* ProfileRepository.swift in Sources */,
 				4F5535309128F6519D166E55 /* RootTabView.swift in Sources */,
+				22F0FA6CB324FE50980E5494 /* SellerListingRepository.swift in Sources */,
 				350F43A1B93A8C1E4E412ED3 /* SessionStore.swift in Sources */,
 				21A5A81F5489223A55D68FED /* SignInSheet.swift in Sources */,
 				F46B2A26E73E3C2C27784F2D /* SupabaseAPIClient.swift in Sources */,
@@ -478,10 +541,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				571FD7F4C8D7D357050D7775 /* AuthSessionTests.swift in Sources */,
+				741B402B4A82897777924EFB /* CreateListingStoreTests.swift in Sources */,
+				9DA1DE268CA54000FE5A0921 /* CreateListingValidationTests.swift in Sources */,
 				0379FD13A8B6BE1D75EE3E41 /* DistanceCalculatorTests.swift in Sources */,
 				5C6F3C16B7D4C63EE0B225D3 /* FavoritesStoreTests.swift in Sources */,
 				4F9950455B78A819B171FFE0 /* ListingFilterTests.swift in Sources */,
+				3EF84BE63CE0C52CFFA4C427 /* ListingUploadPathTests.swift in Sources */,
 				CE5A0C6D50CC669280D5834D /* MessagingStoreTests.swift in Sources */,
+				1712FC75BA8B765025C295CA /* MyListingsStoreTests.swift in Sources */,
 				2B21FBB2C2CFF765713A31CC /* PriceFormatterTests.swift in Sources */,
 				3D9B4675E1F55C47319057BA /* SupabaseDecodingTests.swift in Sources */,
 			);

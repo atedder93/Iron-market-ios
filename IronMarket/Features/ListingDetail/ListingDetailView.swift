@@ -85,6 +85,16 @@ struct ListingDetailView: View {
                     .padding(.vertical, 4)
                     .background(Theme.chipFill)
                     .clipShape(Capsule())
+
+                if listing.isSold {
+                    Text("Sold")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.onGunmetal)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Theme.gunmetal)
+                        .clipShape(Capsule())
+                }
             }
 
             HStack(spacing: 6) {

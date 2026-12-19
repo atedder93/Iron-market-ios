@@ -3,6 +3,7 @@ import SwiftUI
 struct AccountView: View {
     @Environment(AppContainer.self) private var container
     @State private var isEditingProfile = false
+    @State private var isCreateListingPresented = false
 
     var body: some View {
         NavigationStack {
@@ -23,6 +24,16 @@ struct AccountView: View {
             .toolbarBackground(.visible, for: .navigationBar)
             .sheet(isPresented: $isEditingProfile) {
                 EditProfileSheet()
+            }
+            .sheet(isPresented: $isCreateListingPresented) {
+                CreateListingView()
+            }
+            .navigationDestination(for: String.self) { route in
+                if route == "my-listings" {
+                    MyListingsView()
+                } else {
+                    EmptyView()
+                }
             }
         }
     }
@@ -49,6 +60,15 @@ struct AccountView: View {
                 LabeledContent("City", value: container.authStore.profile?.city?.nilIfBlank ?? "—")
                 LabeledContent("Region", value: container.authStore.profile?.region?.nilIfBlank ?? "—")
                 LabeledContent("Phone", value: container.authStore.profile?.phone?.nilIfBlank ?? "—")
+            }
+
+            Section("Selling") {
+                Button("Post a Listing") {
+                    isCreateListingPresented = true
+                }
+                NavigationLink(value: "my-listings") {
+                    Text("My Listings")
+                }
             }
 
             Section("Data") {

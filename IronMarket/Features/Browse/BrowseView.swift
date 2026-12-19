@@ -12,7 +12,10 @@ struct BrowseView: View {
 }
 
 private struct BrowseScreen: View {
+    @Environment(AppContainer.self) private var container
     @State private var viewModel: BrowseViewModel
+    @State private var isCreateListingPresented = false
+    @State private var pendingSellAfterAuth = false
 
     init(repository: any ListingRepository, locationManager: LocationManager) {
         _viewModel = State(
@@ -32,6 +35,22 @@ private struct BrowseScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.surface, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        startSelling()
+                    } label: {
+                        Text("+ Sell")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.onAccent)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(Theme.accent)
+                            .clipShape(Capsule())
+                    }
+                    .accessibilityLabel("Sell")
+                }
+            }
             .searchable(text: $viewModel.searchQuery, prompt: "Search make, model, or city")
             .onSubmit(of: .search) {
                 Task { await viewModel.applySearch() }
@@ -44,15 +63,32 @@ private struct BrowseScreen: View {
             .sheet(isPresented: $viewModel.isLocationSheetPresented) {
                 LocationFilterSheet(viewModel: viewModel)
             }
+            .sheet(isPresented: $isCreateListingPresented) {
+                CreateListingView()
+            }
+            .onChange(of: container.authStore.isSignedIn) { _, signedIn in
+                if signedIn && pendingSellAfterAuth {
+                    pendingSellAfterAuth = false
+                    isCreateListingPresented = true
+                }
+            }
             .navigationDestination(for: Listing.self) { listing in
                 ListingDetailView(listing: listing)
             }
             .refreshable {
                 await viewModel.load()
             }
-            .task {
+            .task(id: container.catalogRevision) {
                 await viewModel.load()
             }
+        }
+    }
+
+    private func startSelling() {
+        if container.authStore.requireSignIn() {
+            isCreateListingPresented = true
+        } else {
+            pendingSellAfterAuth = true
         }
     }
 
