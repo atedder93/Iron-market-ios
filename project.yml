@@ -1,0 +1,85 @@
+name: IronMarket
+options:
+  bundleIdPrefix: com.ironmarket
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CLANG_ENABLE_MODULES: YES
+    SWIFT_STRICT_CONCURRENCY: targeted
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+targets:
+  IronMarket:
+    type: application
+    platform: iOS
+    sources:
+      - path: IronMarket
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ironmarket.IronMarket
+        PRODUCT_NAME: IronMarket
+        INFOPLIST_FILE: IronMarket/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: IronMarket
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.shopping
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+        SUPPORTS_MACCATALYST: NO
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: IronMarket/Info.plist
+      properties:
+        CFBundleDisplayName: IronMarket
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocationWhenInUseUsageDescription: IronMarket uses your location to show nearby listings and estimate distance.
+        SUPABASE_URL: "$(SUPABASE_URL)"
+        SUPABASE_PUBLISHABLE_KEY: "$(SUPABASE_PUBLISHABLE_KEY)"
+  IronMarketTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: IronMarketTests
+    dependencies:
+      - target: IronMarket
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ironmarket.IronMarketTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/IronMarket.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/IronMarket"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  IronMarket:
+    build:
+      targets:
+        IronMarket: all
+        IronMarketTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - IronMarketTests
+    archive:
+      config: Release
