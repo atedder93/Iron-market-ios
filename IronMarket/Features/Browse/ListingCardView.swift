@@ -51,7 +51,7 @@ struct ListingPhotoView: View {
 
     var body: some View {
         ZStack {
-            fallback
+            placeholder(showsProgress: url != nil)
             if let url {
                 AsyncImage(url: url) { phase in
                     switch phase {
@@ -60,12 +60,11 @@ struct ListingPhotoView: View {
                             .resizable()
                             .scaledToFill()
                     case .failure:
-                        fallback
+                        placeholder(showsProgress: false)
                     case .empty:
-                        ProgressView()
-                            .tint(.white)
+                        placeholder(showsProgress: true)
                     @unknown default:
-                        fallback
+                        placeholder(showsProgress: false)
                     }
                 }
             }
@@ -74,16 +73,21 @@ struct ListingPhotoView: View {
         .clipped()
     }
 
-    private var fallback: some View {
+    private func placeholder(showsProgress: Bool) -> some View {
         LinearGradient(
-            colors: [Theme.steel, Theme.steel.opacity(0.75)],
+            colors: [Theme.gunmetal, Theme.gunmetalRaised],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
         .overlay {
-            Image(systemName: symbolName)
-                .font(.system(size: 28, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.9))
+            if showsProgress {
+                ProgressView()
+                    .tint(Theme.onGunmetal)
+            } else {
+                Image(systemName: symbolName)
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(Theme.onGunmetal.opacity(0.9))
+            }
         }
         .accessibilityHidden(true)
     }

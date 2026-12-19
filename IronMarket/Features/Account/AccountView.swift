@@ -27,6 +27,10 @@ struct AccountView: View {
                 }
             }
             .navigationTitle("Account")
+            .scrollContentBackground(.hidden)
+            .ironScreenBackground()
+            .toolbarBackground(Theme.surface, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
         }
     }
 }

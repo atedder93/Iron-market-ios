@@ -1,9 +1,12 @@
 // IronMarket build configuration.
-// Leave these blank to use MockListingRepository with seeded listings.
-// Copy Config.local.xcconfig.example to Config.local.xcconfig and fill in values
-// for a live Supabase project. Config.local.xcconfig is gitignored.
+// The live catalog uses the public Supabase URL and publishable client key.
+// These values are safe to ship in the app. Never put a secret or service_role key here.
+//
+// xcconfig treats // as a comment, so the URL is assembled with $().
+// Copy Config.local.xcconfig.example to Config.local.xcconfig to override these
+// values for another project. Leave both blank to fall back to MockListingRepository.
+
+SUPABASE_URL = https:/$()/ipowhzwiagcydskvjxko.supabase.co
+SUPABASE_PUBLISHABLE_KEY = sb_publishable_f_khuAa5cGcAhiU9GtWoRw_ARMRCxqR
 
 #include? "Config.local.xcconfig"
-
-SUPABASE_URL =
-SUPABASE_PUBLISHABLE_KEY =

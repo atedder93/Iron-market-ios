@@ -30,6 +30,8 @@ private struct BrowseScreen: View {
             .ironScreenBackground()
             .navigationTitle("IronMarket")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Theme.surface, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .searchable(text: $viewModel.searchQuery, prompt: "Search make, model, or city")
             .onSubmit(of: .search) {
                 Task { await viewModel.applySearch() }
@@ -76,12 +78,17 @@ private struct BrowseScreen: View {
                         .font(.caption.weight(.semibold))
                 }
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(viewModel.filter.isLocationActive ? Theme.accent : Theme.ink)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(Theme.surface)
+                .background(viewModel.filter.isLocationActive ? Theme.accent.opacity(0.12) : Theme.surface)
                 .clipShape(Capsule())
-                .overlay(Capsule().stroke(Theme.line, lineWidth: 1))
+                .overlay(
+                    Capsule().stroke(
+                        viewModel.filter.isLocationActive ? Theme.accent : Theme.line,
+                        lineWidth: 1
+                    )
+                )
             }
             .padding(.horizontal, 16)
             .accessibilityLabel("Location filter, \(viewModel.filter.locationSummary)")
@@ -99,8 +106,8 @@ private struct BrowseScreen: View {
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .foregroundStyle(selected ? Color.white : Theme.ink)
-                .background(selected ? Theme.steel : Theme.chipFill)
+                .foregroundStyle(selected ? Theme.onAccent : Theme.ink)
+                .background(selected ? Theme.accent : Theme.chipFill)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
