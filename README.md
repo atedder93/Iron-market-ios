@@ -1,6 +1,6 @@
 # IronMarket for iOS
 
-Native iOS marketplace for **Vehicles**, **Machinery**, **Heavy Equipment**, and **Power Sports**. This slice covers browsing, listing detail, category filters, location/distance search, user accounts, persistent saved listings, and buyer–seller messaging.
+Native iOS marketplace for **Vehicles**, **Machinery**, **Heavy Equipment**, and **Power Sports**. This slice covers browsing, listing detail, category filters, location/distance search, user accounts, persistent saved listings, buyer–seller messaging, creating listings with photo uploads, and seller listing management.
 
 IronMarket has no social features: no feeds, follows, likes, stories, comments, or public activity streams.
 
@@ -50,6 +50,8 @@ When both values are present, `AppContainer` uses live repositories:
 - Profiles: `GET /rest/v1/profiles`, `PATCH /rest/v1/profiles?id=eq.<uid>`
 - Favorites: `GET/POST/DELETE /rest/v1/favorites`
 - Messaging: `GET/POST /rest/v1/conversations`, `GET/POST /rest/v1/messages`
+- Seller listings: `POST/PATCH/DELETE /rest/v1/listings`, `POST /rest/v1/listing_images`
+- Photos: `POST /storage/v1/object/listing-images/<user_id>/<listing_id>/<uuid>.jpg`
 
 Authenticated PostgREST calls send `Authorization: Bearer <access_token>`. Session tokens are stored in the Keychain and refreshed automatically when they expire or are near expiry.
 
@@ -74,7 +76,7 @@ xcodebuild test \
   -only-testing:IronMarketTests
 ```
 
-Unit tests cover Haversine distance, category filtering, radius filtering, search matching, `PriceFormatter`, live-shape Supabase JSON decoding, auth/session handling, favorites optimistic toggle and rollback, and messaging repository/store logic.
+Unit tests cover Haversine distance, category filtering, radius filtering, search matching, `PriceFormatter`, live-shape Supabase JSON decoding, auth/session handling, favorites optimistic toggle and rollback, messaging repository/store logic, listing price parsing and form validation, storage object paths, create-listing publish/rollback, and My Listings status toggle plus delete.
 
 ## Project layout
 
@@ -84,11 +86,13 @@ IronMarket/
   Core/Models/         Category, Listing, ListingFilter, auth, profile, messaging
   Core/Services/       Location, Supabase/mock repositories, auth, favorites, messaging
   Core/Design/         Theme, price and distance formatters
-  Features/Browse/     Grid, search, category chips, location sheet, favorite buttons
+  Features/Browse/     Grid, search, category chips, location sheet, favorite buttons, + Sell
   Features/ListingDetail/
   Features/Favorites/  Saved listings
   Features/Messaging/  Inbox and conversation threads
-  Features/Account/    Sign in, create account, profile
+  Features/Account/    Sign in, create account, profile, post listing, my listings
+  Features/CreateListing/
+  Features/MyListings/
 IronMarketTests/
   Fixtures/            Live-shape Supabase JSON used by decoding tests
 ```

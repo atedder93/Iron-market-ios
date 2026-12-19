@@ -10,14 +10,22 @@ final class AppContainer {
     let authStore: AuthStore
     let favoritesStore: FavoritesStore
     let messagingStore: MessagingStore
+    let myListingsStore: MyListingsStore
+    var catalogRevision = 0
     private let tokenBox: AuthTokenBox
+    private let sellerListingRepository: any SellerListingRepository
+    private let listingUploadService: any ListingUploadService
+    private let listingGeocoder: any ListingGeocoding
 
     init(
         listingRepository: (any ListingRepository)? = nil,
         locationManager: LocationManager? = nil,
         authStore: AuthStore? = nil,
         favoritesRepository: (any FavoritesRepository)? = nil,
-        messagingRepository: (any MessagingRepository)? = nil
+        messagingRepository: (any MessagingRepository)? = nil,
+        sellerListingRepository: (any SellerListingRepository)? = nil,
+        listingUploadService: (any ListingUploadService)? = nil,
+        listingGeocoder: (any ListingGeocoding)? = nil
     ) {
         self.locationManager = locationManager ?? LocationManager()
 
@@ -40,11 +48,15 @@ final class AppContainer {
         let resolvedAuthStore: AuthStore
         let favorites: any FavoritesRepository
         let messaging: any MessagingRepository
+        let sellerListings: any SellerListingRepository
+        let uploads: any ListingUploadService
 
         if let authStore {
             resolvedAuthStore = authStore
             favorites = favoritesRepository ?? MockFavoritesRepository()
             messaging = messagingRepository ?? MockMessagingRepository()
+            sellerListings = sellerListingRepository ?? MockSellerListingRepository()
+            uploads = listingUploadService ?? MockListingUploadService()
         } else if let config = SupabaseConfig.load() {
             let client = SupabaseAPIClient(config: config)
             let profiles = SupabaseProfileRepository(client: client, tokens: tokenBox)
@@ -60,6 +72,8 @@ final class AppContainer {
                 listingRepository: resolvedListingRepository,
                 profileRepository: profiles
             )
+            sellerListings = sellerListingRepository ?? SupabaseSellerListingRepository(client: client, tokens: tokenBox)
+            uploads = listingUploadService ?? SupabaseListingUploadService(client: client, tokens: tokenBox)
         } else {
             let profiles = MockProfileRepository()
             resolvedAuthStore = AuthStore(
@@ -69,23 +83,49 @@ final class AppContainer {
             )
             favorites = favoritesRepository ?? MockFavoritesRepository()
             messaging = messagingRepository ?? MockMessagingRepository()
+            sellerListings = sellerListingRepository ?? MockSellerListingRepository()
+            uploads = listingUploadService ?? MockListingUploadService()
         }
 
         tokenBox.store = resolvedAuthStore
         self.authStore = resolvedAuthStore
         self.favoritesStore = FavoritesStore(repository: favorites, authStore: resolvedAuthStore)
         self.messagingStore = MessagingStore(repository: messaging, authStore: resolvedAuthStore)
+        self.sellerListingRepository = sellerListings
+        self.listingUploadService = uploads
+        self.listingGeocoder = listingGeocoder ?? ListingGeocoder()
+        self.myListingsStore = MyListingsStore(
+            repository: sellerListings,
+            uploadService: uploads,
+            authStore: resolvedAuthStore
+        )
     }
 
     func bootstrap() async {
         await authStore.restoreSession()
         await favoritesStore.refresh()
         await messagingStore.refreshInbox()
+        await myListingsStore.refresh()
     }
 
     func refreshAuthenticatedData() async {
         await favoritesStore.refresh()
         await messagingStore.refreshInbox()
+        await myListingsStore.refresh()
+    }
+
+    func noteCatalogChanged() {
+        catalogRevision += 1
+    }
+
+    func makeCreateListingStore() -> CreateListingStore {
+        CreateListingStore(
+            listingRepository: listingRepository,
+            sellerRepository: sellerListingRepository,
+            uploadService: listingUploadService,
+            geocoder: listingGeocoder,
+            authStore: authStore
+        )
     }
 }
 
