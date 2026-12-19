@@ -1,0 +1,9 @@
+// IronMarket build configuration.
+// Leave these blank to use MockListingRepository with seeded listings.
+// Copy Config.local.xcconfig.example to Config.local.xcconfig and fill in values
+// for a live Supabase project. Config.local.xcconfig is gitignored.
+
+#include? "Config.local.xcconfig"
+
+SUPABASE_URL =
+SUPABASE_PUBLISHABLE_KEY =

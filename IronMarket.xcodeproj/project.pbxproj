@@ -1,0 +1,627 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0379FD13A8B6BE1D75EE3E41 /* DistanceCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008020C921F03FB0864C51A5 /* DistanceCalculatorTests.swift */; };
+		0F6ABA39E8CDFF06F4995CC3 /* IronMarketApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35D27843ABD10EF51392255 /* IronMarketApp.swift */; };
+		10D8EB6063D24BB3BF42C6BE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 27EF1C0B28B740A54732CF3B /* Assets.xcassets */; };
+		121A3E3DFBE7D30ED5AEF909 /* SupabaseConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DF3F5FB11E740D7335B736 /* SupabaseConfig.swift */; };
+		1C23CF68F62B91CAE9188C77 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1087154EE491CEEA95E81399 /* AppContainer.swift */; };
+		27996602E129C9ED96ABE0CA /* SupabaseListingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6929916C8E5AA3104DE3EBD6 /* SupabaseListingRepository.swift */; };
+		2A84AF6B27D56D9319811156 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = C933231ABF7DEF8C5146E097 /* Category.swift */; };
+		2B21FBB2C2CFF765713A31CC /* PriceFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD62E543C99DBB43A29E798C /* PriceFormatterTests.swift */; };
+		3E598BC319EEE1556AD99B72 /* MockListingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 732261D8988BECC0B7DF49C6 /* MockListingRepository.swift */; };
+		4AC9ED85B4A3AD5A17CE5BA6 /* ListingFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369387D0D9AC75FA7EA083FD /* ListingFilter.swift */; };
+		4F5535309128F6519D166E55 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BE3DF09EA98B550178EA2F /* RootTabView.swift */; };
+		4F9950455B78A819B171FFE0 /* ListingFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC817C7A1A4E239DFAE653E8 /* ListingFilterTests.swift */; };
+		516C8A00B5868BD67F0929FB /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F052A6EF9EEB1A833C1E84 /* FavoritesView.swift */; };
+		569256296DF4FA5343AD9F2C /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC88214A90DAD75A7FF6AF0B /* LocationManager.swift */; };
+		61C5B2BB5D633D160CB84C8E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581CB0E79B1184BBBAF2F089 /* Theme.swift */; };
+		6A4428D463EEDCEDD2A554CC /* ListingCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E36056787494ABAE144791 /* ListingCardView.swift */; };
+		6CCB6D4030A974B2E8D79E57 /* BrowseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5ED7BA6F0766EC02BE08AB2 /* BrowseView.swift */; };
+		A291B9AF128F2C35679CCC91 /* DistanceFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BC6DA76F1C2F0A0E6784ED8 /* DistanceFormatter.swift */; };
+		A37860D7419E173E91454E31 /* ListingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D38FE8F7851FC74A5134A485 /* ListingDetailView.swift */; };
+		A56380AB94BA94DEC12CED5A /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018BC6640E20EFECF415B252 /* AccountView.swift */; };
+		BB734C8283BF0E3725D006AB /* ListingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4E192A2988EFEBA6139C137 /* ListingRepository.swift */; };
+		CA9D1E56768EBE96C75F3130 /* PriceFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 441ED7776B3AD88D40360207 /* PriceFormatter.swift */; };
+		DE2A44BB6D884527F30DA86E /* Listing.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADF499E4D4DB381C65913E2 /* Listing.swift */; };
+		DE7011659C49F493C7F2C36D /* BrowseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFBA784E99EAF22865208874 /* BrowseViewModel.swift */; };
+		E06F56A3593E48E9DCE4C1D8 /* DistanceCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3CDB635CF3183DA1A15D0D /* DistanceCalculator.swift */; };
+		EABB901086A5EFC9FD275B76 /* MessagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3F53360A2FDD768CDDC56B5 /* MessagesView.swift */; };
+		FD037C8C6EDB3598D1447283 /* LocationFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE831D9431FD3FA2DDE4EC5 /* LocationFilterSheet.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		96D6C28A5E410320094168C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 09567EF2BCC0F5FFF8E36922 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 746E02D572ED4E8DC74D2572;
+			remoteInfo = IronMarket;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		008020C921F03FB0864C51A5 /* DistanceCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistanceCalculatorTests.swift; sourceTree = "<group>"; };
+		018BC6640E20EFECF415B252 /* AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
+		06F052A6EF9EEB1A833C1E84 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		1087154EE491CEEA95E81399 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		25BE3DF09EA98B550178EA2F /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		27EF1C0B28B740A54732CF3B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		369387D0D9AC75FA7EA083FD /* ListingFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingFilter.swift; sourceTree = "<group>"; };
+		3BC6DA76F1C2F0A0E6784ED8 /* DistanceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistanceFormatter.swift; sourceTree = "<group>"; };
+		441ED7776B3AD88D40360207 /* PriceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceFormatter.swift; sourceTree = "<group>"; };
+		581CB0E79B1184BBBAF2F089 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6929916C8E5AA3104DE3EBD6 /* SupabaseListingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseListingRepository.swift; sourceTree = "<group>"; };
+		732261D8988BECC0B7DF49C6 /* MockListingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockListingRepository.swift; sourceTree = "<group>"; };
+		96E36056787494ABAE144791 /* ListingCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingCardView.swift; sourceTree = "<group>"; };
+		976E8AB2C2614D7E986FB597 /* IronMarket.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = IronMarket.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F4149EE62D28F7ED45343E7 /* IronMarketTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IronMarketTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5ED7BA6F0766EC02BE08AB2 /* BrowseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseView.swift; sourceTree = "<group>"; };
+		ACE831D9431FD3FA2DDE4EC5 /* LocationFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationFilterSheet.swift; sourceTree = "<group>"; };
+		AD62E543C99DBB43A29E798C /* PriceFormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceFormatterTests.swift; sourceTree = "<group>"; };
+		B1DF3F5FB11E740D7335B736 /* SupabaseConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseConfig.swift; sourceTree = "<group>"; };
+		BADF499E4D4DB381C65913E2 /* Listing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listing.swift; sourceTree = "<group>"; };
+		C35D27843ABD10EF51392255 /* IronMarketApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IronMarketApp.swift; sourceTree = "<group>"; };
+		C933231ABF7DEF8C5146E097 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		CC88214A90DAD75A7FF6AF0B /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		CE3CDB635CF3183DA1A15D0D /* DistanceCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DistanceCalculator.swift; sourceTree = "<group>"; };
+		D38FE8F7851FC74A5134A485 /* ListingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingDetailView.swift; sourceTree = "<group>"; };
+		D3F53360A2FDD768CDDC56B5 /* MessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesView.swift; sourceTree = "<group>"; };
+		DC817C7A1A4E239DFAE653E8 /* ListingFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingFilterTests.swift; sourceTree = "<group>"; };
+		E4E192A2988EFEBA6139C137 /* ListingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingRepository.swift; sourceTree = "<group>"; };
+		EFBA784E99EAF22865208874 /* BrowseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseViewModel.swift; sourceTree = "<group>"; };
+		"TEMP_43AC83A3-55E1-4085-A49F-B739CC3B39DB" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1A95224482C54D3690C53239 /* Messaging */ = {
+			isa = PBXGroup;
+			children = (
+				D3F53360A2FDD768CDDC56B5 /* MessagesView.swift */,
+			);
+			path = Messaging;
+			sourceTree = "<group>";
+		};
+		24E4AE6AC29EF77F31869A1B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1087154EE491CEEA95E81399 /* AppContainer.swift */,
+				C35D27843ABD10EF51392255 /* IronMarketApp.swift */,
+				25BE3DF09EA98B550178EA2F /* RootTabView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		2F70497CB9EC44D6E7EE03DB /* Favorites */ = {
+			isa = PBXGroup;
+			children = (
+				06F052A6EF9EEB1A833C1E84 /* FavoritesView.swift */,
+			);
+			path = Favorites;
+			sourceTree = "<group>";
+		};
+		308E0C2BAD967B0EF8C2FF9F /* IronMarketTests */ = {
+			isa = PBXGroup;
+			children = (
+				008020C921F03FB0864C51A5 /* DistanceCalculatorTests.swift */,
+				DC817C7A1A4E239DFAE653E8 /* ListingFilterTests.swift */,
+				AD62E543C99DBB43A29E798C /* PriceFormatterTests.swift */,
+			);
+			path = IronMarketTests;
+			sourceTree = "<group>";
+		};
+		3C221893D8A99A5474CFF28C /* IronMarket */ = {
+			isa = PBXGroup;
+			children = (
+				27EF1C0B28B740A54732CF3B /* Assets.xcassets */,
+				24E4AE6AC29EF77F31869A1B /* App */,
+				E3B1F63964A01BCE587BA61A /* Core */,
+				A76AA59E38959661F670E837 /* Features */,
+			);
+			path = IronMarket;
+			sourceTree = "<group>";
+		};
+		76B0505FEF860C7F7E839C8C /* Browse */ = {
+			isa = PBXGroup;
+			children = (
+				A5ED7BA6F0766EC02BE08AB2 /* BrowseView.swift */,
+				EFBA784E99EAF22865208874 /* BrowseViewModel.swift */,
+				96E36056787494ABAE144791 /* ListingCardView.swift */,
+				ACE831D9431FD3FA2DDE4EC5 /* LocationFilterSheet.swift */,
+			);
+			path = Browse;
+			sourceTree = "<group>";
+		};
+		83805C65BED41A13A88147B9 = {
+			isa = PBXGroup;
+			children = (
+				3C221893D8A99A5474CFF28C /* IronMarket */,
+				308E0C2BAD967B0EF8C2FF9F /* IronMarketTests */,
+				EB12E9650F58F98DEBEBB5B7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8557F3C776ED5B2651C16D75 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				CE3CDB635CF3183DA1A15D0D /* DistanceCalculator.swift */,
+				E4E192A2988EFEBA6139C137 /* ListingRepository.swift */,
+				CC88214A90DAD75A7FF6AF0B /* LocationManager.swift */,
+				732261D8988BECC0B7DF49C6 /* MockListingRepository.swift */,
+				B1DF3F5FB11E740D7335B736 /* SupabaseConfig.swift */,
+				6929916C8E5AA3104DE3EBD6 /* SupabaseListingRepository.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		986B9C812CB0D7266A0A8CD9 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				3BC6DA76F1C2F0A0E6784ED8 /* DistanceFormatter.swift */,
+				441ED7776B3AD88D40360207 /* PriceFormatter.swift */,
+				581CB0E79B1184BBBAF2F089 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		A76AA59E38959661F670E837 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				BA2E6AB54B8D3869BE9AFA81 /* Account */,
+				76B0505FEF860C7F7E839C8C /* Browse */,
+				2F70497CB9EC44D6E7EE03DB /* Favorites */,
+				D1EB95709EBAADCB7DD07E91 /* ListingDetail */,
+				1A95224482C54D3690C53239 /* Messaging */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		BA2E6AB54B8D3869BE9AFA81 /* Account */ = {
+			isa = PBXGroup;
+			children = (
+				018BC6640E20EFECF415B252 /* AccountView.swift */,
+			);
+			path = Account;
+			sourceTree = "<group>";
+		};
+		D07C0171C3F13260D8F40D3C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C933231ABF7DEF8C5146E097 /* Category.swift */,
+				BADF499E4D4DB381C65913E2 /* Listing.swift */,
+				369387D0D9AC75FA7EA083FD /* ListingFilter.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D1EB95709EBAADCB7DD07E91 /* ListingDetail */ = {
+			isa = PBXGroup;
+			children = (
+				D38FE8F7851FC74A5134A485 /* ListingDetailView.swift */,
+			);
+			path = ListingDetail;
+			sourceTree = "<group>";
+		};
+		E3B1F63964A01BCE587BA61A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				986B9C812CB0D7266A0A8CD9 /* Design */,
+				D07C0171C3F13260D8F40D3C /* Models */,
+				8557F3C776ED5B2651C16D75 /* Services */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		EB12E9650F58F98DEBEBB5B7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				976E8AB2C2614D7E986FB597 /* IronMarket.app */,
+				9F4149EE62D28F7ED45343E7 /* IronMarketTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		"TEMP_B59EDF72-87F7-4F5E-A4BA-80E4E0F96DD8" /* Iron-market-ios */ = {
+			isa = PBXGroup;
+			children = (
+				"TEMP_43AC83A3-55E1-4085-A49F-B739CC3B39DB" /* Config.xcconfig */,
+			);
+			path = "Iron-market-ios";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		746E02D572ED4E8DC74D2572 /* IronMarket */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D06B1DA02CA78A9FECA115DA /* Build configuration list for PBXNativeTarget "IronMarket" */;
+			buildPhases = (
+				577A2917FCC4D4C74B60E6AC /* Sources */,
+				C773AA5EE41C4FEAFE41E775 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = IronMarket;
+			packageProductDependencies = (
+			);
+			productName = IronMarket;
+			productReference = 976E8AB2C2614D7E986FB597 /* IronMarket.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7CFC39F66BB242E174F858DE /* IronMarketTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04FE00C34E140832A269E353 /* Build configuration list for PBXNativeTarget "IronMarketTests" */;
+			buildPhases = (
+				C42BD952D4CFC3364961F014 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9266498A3A502BC30189F159 /* PBXTargetDependency */,
+			);
+			name = IronMarketTests;
+			packageProductDependencies = (
+			);
+			productName = IronMarketTests;
+			productReference = 9F4149EE62D28F7ED45343E7 /* IronMarketTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		09567EF2BCC0F5FFF8E36922 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					746E02D572ED4E8DC74D2572 = {
+						ProvisioningStyle = Automatic;
+					};
+					7CFC39F66BB242E174F858DE = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7B36EE4CA499536B14D80ACD /* Build configuration list for PBXProject "IronMarket" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 83805C65BED41A13A88147B9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EB12E9650F58F98DEBEBB5B7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				746E02D572ED4E8DC74D2572 /* IronMarket */,
+				7CFC39F66BB242E174F858DE /* IronMarketTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C773AA5EE41C4FEAFE41E775 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10D8EB6063D24BB3BF42C6BE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		577A2917FCC4D4C74B60E6AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A56380AB94BA94DEC12CED5A /* AccountView.swift in Sources */,
+				1C23CF68F62B91CAE9188C77 /* AppContainer.swift in Sources */,
+				6CCB6D4030A974B2E8D79E57 /* BrowseView.swift in Sources */,
+				DE7011659C49F493C7F2C36D /* BrowseViewModel.swift in Sources */,
+				2A84AF6B27D56D9319811156 /* Category.swift in Sources */,
+				E06F56A3593E48E9DCE4C1D8 /* DistanceCalculator.swift in Sources */,
+				A291B9AF128F2C35679CCC91 /* DistanceFormatter.swift in Sources */,
+				516C8A00B5868BD67F0929FB /* FavoritesView.swift in Sources */,
+				0F6ABA39E8CDFF06F4995CC3 /* IronMarketApp.swift in Sources */,
+				DE2A44BB6D884527F30DA86E /* Listing.swift in Sources */,
+				6A4428D463EEDCEDD2A554CC /* ListingCardView.swift in Sources */,
+				A37860D7419E173E91454E31 /* ListingDetailView.swift in Sources */,
+				4AC9ED85B4A3AD5A17CE5BA6 /* ListingFilter.swift in Sources */,
+				BB734C8283BF0E3725D006AB /* ListingRepository.swift in Sources */,
+				FD037C8C6EDB3598D1447283 /* LocationFilterSheet.swift in Sources */,
+				569256296DF4FA5343AD9F2C /* LocationManager.swift in Sources */,
+				EABB901086A5EFC9FD275B76 /* MessagesView.swift in Sources */,
+				3E598BC319EEE1556AD99B72 /* MockListingRepository.swift in Sources */,
+				CA9D1E56768EBE96C75F3130 /* PriceFormatter.swift in Sources */,
+				4F5535309128F6519D166E55 /* RootTabView.swift in Sources */,
+				121A3E3DFBE7D30ED5AEF909 /* SupabaseConfig.swift in Sources */,
+				27996602E129C9ED96ABE0CA /* SupabaseListingRepository.swift in Sources */,
+				61C5B2BB5D633D160CB84C8E /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C42BD952D4CFC3364961F014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0379FD13A8B6BE1D75EE3E41 /* DistanceCalculatorTests.swift in Sources */,
+				4F9950455B78A819B171FFE0 /* ListingFilterTests.swift in Sources */,
+				2B21FBB2C2CFF765713A31CC /* PriceFormatterTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9266498A3A502BC30189F159 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 746E02D572ED4E8DC74D2572 /* IronMarket */;
+			targetProxy = 96D6C28A5E410320094168C4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2C3370D1C9B27F5F07557538 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ironmarket.IronMarketTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IronMarket.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/IronMarket";
+			};
+			name = Release;
+		};
+		3D037F04156FE4F75F0E9489 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = IronMarket/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = IronMarket;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.shopping";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ironmarket.IronMarket;
+				PRODUCT_NAME = IronMarket;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6078FEA9C5A6ECCF6A58778A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_43AC83A3-55E1-4085-A49F-B739CC3B39DB" /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8C32424116FB1FDC26728850 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ironmarket.IronMarketTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IronMarket.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/IronMarket";
+			};
+			name = Debug;
+		};
+		963C751953A74562A6F1B340 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_43AC83A3-55E1-4085-A49F-B739CC3B39DB" /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E39104B94BE2FCBAF13FF324 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = IronMarket/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = IronMarket;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.shopping";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ironmarket.IronMarket;
+				PRODUCT_NAME = IronMarket;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04FE00C34E140832A269E353 /* Build configuration list for PBXNativeTarget "IronMarketTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C32424116FB1FDC26728850 /* Debug */,
+				2C3370D1C9B27F5F07557538 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7B36EE4CA499536B14D80ACD /* Build configuration list for PBXProject "IronMarket" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				963C751953A74562A6F1B340 /* Debug */,
+				6078FEA9C5A6ECCF6A58778A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D06B1DA02CA78A9FECA115DA /* Build configuration list for PBXNativeTarget "IronMarket" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3D037F04156FE4F75F0E9489 /* Debug */,
+				E39104B94BE2FCBAF13FF324 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 09567EF2BCC0F5FFF8E36922 /* Project object */;
+}

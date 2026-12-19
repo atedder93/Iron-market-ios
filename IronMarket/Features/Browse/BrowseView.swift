@@ -1,0 +1,149 @@
+import SwiftUI
+
+struct BrowseView: View {
+    @Environment(AppContainer.self) private var container
+
+    var body: some View {
+        BrowseScreen(
+            repository: container.listingRepository,
+            locationManager: container.locationManager
+        )
+    }
+}
+
+private struct BrowseScreen: View {
+    @State private var viewModel: BrowseViewModel
+
+    init(repository: any ListingRepository, locationManager: LocationManager) {
+        _viewModel = State(
+            initialValue: BrowseViewModel(repository: repository, locationManager: locationManager)
+        )
+    }
+
+    var body: some View {
+        @Bindable var viewModel = viewModel
+        NavigationStack {
+            VStack(spacing: 0) {
+                filterBar
+                listingGrid
+            }
+            .ironScreenBackground()
+            .navigationTitle("IronMarket")
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $viewModel.searchQuery, prompt: "Search make, model, or city")
+            .onSubmit(of: .search) {
+                Task { await viewModel.applySearch() }
+            }
+            .onChange(of: viewModel.searchQuery) { _, newValue in
+                if newValue.isEmpty {
+                    Task { await viewModel.applySearch() }
+                }
+            }
+            .sheet(isPresented: $viewModel.isLocationSheetPresented) {
+                LocationFilterSheet(viewModel: viewModel)
+            }
+            .navigationDestination(for: Listing.self) { listing in
+                ListingDetailView(listing: listing)
+            }
+            .refreshable {
+                await viewModel.load()
+            }
+            .task {
+                await viewModel.load()
+            }
+        }
+    }
+
+    private var filterBar: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    categoryChip(title: "All", slug: nil)
+                    ForEach(viewModel.categories) { category in
+                        categoryChip(title: category.name, slug: category.slug)
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+
+            Button {
+                viewModel.isLocationSheetPresented = true
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "mappin.and.ellipse")
+                    Text(viewModel.filter.locationSummary)
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.semibold))
+                }
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(Theme.surface)
+                .clipShape(Capsule())
+                .overlay(Capsule().stroke(Theme.line, lineWidth: 1))
+            }
+            .padding(.horizontal, 16)
+            .accessibilityLabel("Location filter, \(viewModel.filter.locationSummary)")
+        }
+        .padding(.vertical, 10)
+        .background(Theme.background)
+    }
+
+    private func categoryChip(title: String, slug: String?) -> some View {
+        let selected = viewModel.filter.selectedCategorySlug == slug
+        return Button {
+            Task { await viewModel.selectCategory(slug) }
+        } label: {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .foregroundStyle(selected ? Color.white : Theme.ink)
+                .background(selected ? Theme.steel : Theme.chipFill)
+                .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private var listingGrid: some View {
+        if viewModel.isLoading && viewModel.listings.isEmpty {
+            ProgressView("Loading listings…")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if let errorMessage = viewModel.errorMessage, viewModel.listings.isEmpty {
+            ContentUnavailableView(
+                "Could not load listings",
+                systemImage: "exclamationmark.triangle",
+                description: Text(errorMessage)
+            )
+        } else if viewModel.listings.isEmpty {
+            ContentUnavailableView(
+                "No listings match",
+                systemImage: "magnifyingglass",
+                description: Text("Try another category, a wider radius, or a different search.")
+            )
+        } else {
+            ScrollView {
+                LazyVGrid(
+                    columns: [
+                        GridItem(.flexible(), spacing: Theme.gridSpacing),
+                        GridItem(.flexible(), spacing: Theme.gridSpacing)
+                    ],
+                    spacing: Theme.gridSpacing
+                ) {
+                    ForEach(viewModel.listings) { listing in
+                        NavigationLink(value: listing) {
+                            ListingCardView(
+                                listing: listing,
+                                showsDistance: viewModel.filter.isLocationActive
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(16)
+            }
+        }
+    }
+}
