@@ -2,8 +2,11 @@ import SwiftUI
 
 struct ListingDetailView: View {
     let listing: Listing
-    @State private var isFavorite = false
-    @State private var comingSoon: ComingSoonAction?
+    @Environment(AppContainer.self) private var container
+    @State private var openedConversation: Conversation?
+    @State private var threadListing: Listing?
+    @State private var actionError: String?
+    @State private var isOpeningConversation = false
 
     var body: some View {
         ScrollView {
@@ -25,8 +28,19 @@ struct ListingDetailView: View {
         .safeAreaInset(edge: .bottom) {
             actionBar
         }
-        .sheet(item: $comingSoon) { action in
-            ComingSoonSheet(action: action)
+        .navigationDestination(item: $openedConversation) { conversation in
+            ConversationThreadView(
+                conversation: conversation,
+                listing: threadListing ?? listing
+            )
+        }
+        .alert("Could not continue", isPresented: Binding(
+            get: { actionError != nil },
+            set: { if !$0 { actionError = nil } }
+        )) {
+            Button("OK", role: .cancel) { actionError = nil }
+        } message: {
+            Text(actionError ?? "")
         }
     }
 
@@ -147,38 +161,66 @@ struct ListingDetailView: View {
 
     private var actionBar: some View {
         HStack(spacing: 12) {
-            Button {
-                isFavorite.toggle()
-                comingSoon = .favorite
-            } label: {
-                Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    .font(.title3)
-                    .frame(width: 48, height: 48)
-                    .foregroundStyle(isFavorite ? Theme.accent : Theme.ink)
-                    .background(Theme.surface)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .stroke(isFavorite ? Theme.accent : Theme.line, lineWidth: 1)
-                    )
-            }
-            .accessibilityLabel("Favorite")
+            FavoriteButton(listing: listing)
 
             Button {
-                comingSoon = .message
+                Task { await messageSeller() }
             } label: {
-                Text("Message Seller")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .foregroundStyle(Theme.onAccent)
-                    .background(Theme.accent)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                HStack {
+                    if isOpeningConversation {
+                        ProgressView()
+                            .tint(Theme.onAccent)
+                    }
+                    Text(messageButtonTitle)
+                        .font(.headline)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .foregroundStyle(Theme.onAccent)
+                .background(messageButtonEnabled ? Theme.accent : Theme.gunmetal)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
+            .disabled(!messageButtonEnabled || isOpeningConversation)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(.ultraThinMaterial)
+    }
+
+    private var isOwnListing: Bool {
+        guard let userId = container.authStore.userId, let sellerId = listing.sellerId else {
+            return false
+        }
+        return userId == sellerId
+    }
+
+    private var messageButtonTitle: String {
+        if isOwnListing { return "Your Listing" }
+        if listing.sellerId == nil { return "Seller Unavailable" }
+        return "Message Seller"
+    }
+
+    private var messageButtonEnabled: Bool {
+        !isOwnListing && listing.sellerId != nil
+    }
+
+    private func messageSeller() async {
+        guard container.authStore.requireSignIn() else { return }
+        isOpeningConversation = true
+        defer { isOpeningConversation = false }
+        switch await container.messagingStore.startConversation(for: listing) {
+        case .needsSignIn:
+            break
+        case .ownListing:
+            actionError = "You cannot message yourself about your own listing."
+        case .sellerUnavailable:
+            actionError = "This listing is not linked to a seller account yet."
+        case .opened(let conversation):
+            threadListing = listing
+            openedConversation = conversation
+        case .failed(let message):
+            actionError = message
+        }
     }
 
     private func specCell(_ title: String, _ value: String) -> some View {
@@ -203,59 +245,5 @@ struct ListingDetailView: View {
 
     private var usageTitle: String {
         (listing.hoursOrMilesUnit ?? "").lowercased() == "hours" ? "Hours" : "Miles"
-    }
-}
-
-enum ComingSoonAction: String, Identifiable {
-    case favorite
-    case message
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .favorite: "Favorites are coming soon"
-        case .message: "Messaging is coming soon"
-        }
-    }
-
-    var message: String {
-        switch self {
-        case .favorite:
-            return "Sign in will be available in the next release so you can save listings to Favorites."
-        case .message:
-            return "Sign in will be available in the next release so you can message sellers about a listing."
-        }
-    }
-}
-
-struct ComingSoonSheet: View {
-    let action: ComingSoonAction
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                Image(systemName: action == .favorite ? "heart" : "bubble.left.and.bubble.right")
-                    .font(.system(size: 36))
-                    .foregroundStyle(Theme.accent)
-                Text(action.title)
-                    .font(.title3.weight(.semibold))
-                Text(action.message)
-                    .font(.body)
-                    .foregroundStyle(Theme.secondaryInk)
-                    .multilineTextAlignment(.center)
-                Spacer()
-            }
-            .padding(24)
-            .navigationTitle("Sign in")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                }
-            }
-        }
-        .presentationDetents([.medium])
     }
 }

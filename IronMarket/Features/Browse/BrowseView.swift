@@ -140,13 +140,18 @@ private struct BrowseScreen: View {
                     spacing: Theme.gridSpacing
                 ) {
                     ForEach(viewModel.listings) { listing in
-                        NavigationLink(value: listing) {
-                            ListingCardView(
-                                listing: listing,
-                                showsDistance: viewModel.filter.isLocationActive
-                            )
+                        ZStack(alignment: .topTrailing) {
+                            NavigationLink(value: listing) {
+                                ListingCardView(
+                                    listing: listing,
+                                    showsDistance: viewModel.filter.isLocationActive
+                                )
+                            }
+                            .buttonStyle(.plain)
+
+                            FavoriteButton(listing: listing, compact: true)
+                                .padding(16)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 .padding(16)

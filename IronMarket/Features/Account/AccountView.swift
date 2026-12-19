@@ -2,35 +2,74 @@ import SwiftUI
 
 struct AccountView: View {
     @Environment(AppContainer.self) private var container
+    @State private var isEditingProfile = false
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("IronMarket")
-                            .font(.title2.weight(.semibold))
-                        Text("Marketplace for vehicles, machinery, heavy equipment, and power sports.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.vertical, 6)
-                }
-
-                Section("Data") {
-                    LabeledContent("Catalog", value: container.usesMockData ? "Sample listings" : "Live catalog")
-                }
-
-                Section("Coming next") {
-                    Text("Sign in, saved listings, and seller messaging.")
-                        .foregroundStyle(.secondary)
+            Group {
+                if container.authStore.isRestoring {
+                    ProgressView("Checking your session…")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if container.authStore.isSignedIn {
+                    signedInContent
+                } else {
+                    AuthFormView(initialMode: .signIn)
                 }
             }
-            .navigationTitle("Account")
-            .scrollContentBackground(.hidden)
             .ironScreenBackground()
+            .navigationTitle("Account")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.surface, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
+            .sheet(isPresented: $isEditingProfile) {
+                EditProfileSheet()
+            }
+        }
+    }
+
+    private var signedInContent: some View {
+        List {
+            Section {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(container.authStore.profile?.displayName ?? "IronMarket user")
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                    if let email = container.authStore.email {
+                        Text(email)
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.secondaryInk)
+                    }
+                }
+                .padding(.vertical, 6)
+            }
+
+            Section("Profile") {
+                LabeledContent("Display name", value: container.authStore.profile?.displayName ?? "—")
+                LabeledContent("Email", value: container.authStore.email ?? "—")
+                LabeledContent("City", value: container.authStore.profile?.city?.nilIfBlank ?? "—")
+                LabeledContent("Region", value: container.authStore.profile?.region?.nilIfBlank ?? "—")
+                LabeledContent("Phone", value: container.authStore.profile?.phone?.nilIfBlank ?? "—")
+            }
+
+            Section("Data") {
+                LabeledContent("Catalog", value: container.usesMockData ? "Sample listings" : "Live catalog")
+            }
+
+            Section {
+                Button("Edit Profile") {
+                    isEditingProfile = true
+                }
+                Button("Sign Out", role: .destructive) {
+                    Task {
+                        await container.authStore.signOut()
+                        await container.refreshAuthenticatedData()
+                    }
+                }
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .refreshable {
+            await container.authStore.loadProfile()
         }
     }
 }
