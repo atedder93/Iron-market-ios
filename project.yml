@@ -61,6 +61,10 @@ targets:
     platform: iOS
     sources:
       - path: IronMarketTests
+        excludes:
+          - Fixtures/**
+      - path: IronMarketTests/Fixtures
+        buildPhase: resources
     dependencies:
       - target: IronMarket
     settings:

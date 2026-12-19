@@ -1,17 +1,50 @@
 import SwiftUI
+import UIKit
 
 enum Theme {
-    static let background = Color(red: 0.96, green: 0.95, blue: 0.93)
-    static let surface = Color.white
-    static let ink = Color(red: 0.12, green: 0.13, blue: 0.15)
-    static let secondaryInk = Color(red: 0.38, green: 0.39, blue: 0.42)
-    static let line = Color(red: 0.86, green: 0.84, blue: 0.80)
-    static let accent = Color(red: 0.706, green: 0.325, blue: 0.165)
-    static let steel = Color(red: 0.24, green: 0.29, blue: 0.34)
-    static let chipFill = Color(red: 0.93, green: 0.91, blue: 0.88)
+    /// Deep industrial maroon in light mode; brighter maroon in dark mode for contrast.
+    static let accent = Color.adaptive(light: 0x7B1E2B, dark: 0xC43E4F)
+    static let accentPressed = Color.adaptive(light: 0x641824, dark: 0xD45A68)
+
+    /// Rich gunmetal used for structure, badges, and dark-mode cards.
+    static let gunmetal = Color.adaptive(light: 0x2B3036, dark: 0x2B3036)
+    static let gunmetalRaised = Color.adaptive(light: 0x383F47, dark: 0x383F47)
+
+    /// Cool steel-grey surfaces and borders in light mode.
+    static let background = Color.adaptive(light: 0xF2F4F6, dark: 0x1F2328)
+    static let surface = Color.adaptive(light: 0xFFFFFF, dark: 0x383F47)
+    static let secondarySurface = Color.adaptive(light: 0xF2F4F6, dark: 0x2B3036)
+    static let chipFill = Color.adaptive(light: 0xE4E7EB, dark: 0x2B3036)
+    static let line = Color.adaptive(light: 0xE4E7EB, dark: 0x4A525B)
+
+    static let ink = Color.adaptive(light: 0x1C2024, dark: 0xF2F4F6)
+    static let secondaryInk = Color.adaptive(light: 0x5C656E, dark: 0xC5CDD4)
+    static let onAccent = Color.white
+    static let onGunmetal = Color.adaptive(light: 0xF2F4F6, dark: 0xF2F4F6)
+
+    static let steel = gunmetal
 
     static let cardRadius: CGFloat = 14
     static let gridSpacing: CGFloat = 12
+}
+
+extension Color {
+    static func adaptive(light: UInt32, dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            UIColor(hex: traits.userInterfaceStyle == .dark ? dark : light)
+        })
+    }
+}
+
+private extension UIColor {
+    convenience init(hex: UInt32) {
+        self.init(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
+    }
 }
 
 extension View {

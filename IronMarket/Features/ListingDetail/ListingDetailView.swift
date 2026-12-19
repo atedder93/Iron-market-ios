@@ -19,6 +19,8 @@ struct ListingDetailView: View {
         .ironScreenBackground()
         .navigationTitle("Listing")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.surface, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
         .safeAreaInset(edge: .bottom) {
             actionBar
@@ -40,7 +42,7 @@ struct ListingDetailView: View {
         }
         .tabViewStyle(.page(indexDisplayMode: listing.imageURLs.count > 1 ? .automatic : .never))
         .frame(height: 280)
-        .background(Theme.steel)
+        .background(Theme.gunmetal)
     }
 
     private var header: some View {
@@ -56,14 +58,19 @@ struct ListingDetailView: View {
             HStack(spacing: 8) {
                 Text(categoryName)
                     .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.onGunmetal)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Theme.gunmetal)
+                    .clipShape(Capsule())
+
+                Text(listing.condition)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.ink)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Theme.chipFill)
                     .clipShape(Capsule())
-
-                Text(listing.condition)
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondaryInk)
             }
 
             HStack(spacing: 6) {
@@ -114,9 +121,9 @@ struct ListingDetailView: View {
             HStack(spacing: 12) {
                 Image(systemName: "building.2.fill")
                     .font(.title2)
-                    .foregroundStyle(Theme.steel)
+                    .foregroundStyle(Theme.onGunmetal)
                     .frame(width: 44, height: 44)
-                    .background(Theme.chipFill)
+                    .background(Theme.gunmetal)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(listing.sellerDisplayName)
@@ -147,11 +154,12 @@ struct ListingDetailView: View {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
                     .font(.title3)
                     .frame(width: 48, height: 48)
+                    .foregroundStyle(isFavorite ? Theme.accent : Theme.ink)
                     .background(Theme.surface)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .stroke(Theme.line, lineWidth: 1)
+                            .stroke(isFavorite ? Theme.accent : Theme.line, lineWidth: 1)
                     )
             }
             .accessibilityLabel("Favorite")
@@ -163,8 +171,8 @@ struct ListingDetailView: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .foregroundStyle(.white)
-                    .background(Theme.steel)
+                    .foregroundStyle(Theme.onAccent)
+                    .background(Theme.accent)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
         }
@@ -177,14 +185,14 @@ struct ListingDetailView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title.uppercased())
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(Theme.secondaryInk)
+                .foregroundStyle(Theme.onGunmetal.opacity(0.72))
             Text(value)
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(Theme.onGunmetal)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
-        .background(Theme.surface)
+        .background(Theme.gunmetalRaised)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
@@ -230,7 +238,7 @@ struct ComingSoonSheet: View {
             VStack(spacing: 16) {
                 Image(systemName: action == .favorite ? "heart" : "bubble.left.and.bubble.right")
                     .font(.system(size: 36))
-                    .foregroundStyle(Theme.steel)
+                    .foregroundStyle(Theme.accent)
                 Text(action.title)
                     .font(.title3.weight(.semibold))
                 Text(action.message)

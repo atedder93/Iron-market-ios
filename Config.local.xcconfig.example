@@ -1,5 +1,5 @@
-// Copy this file to Config.local.xcconfig (gitignored) and fill in your project values.
-// Do not commit Config.local.xcconfig.
+// Copy this file to Config.local.xcconfig (gitignored) to override the live defaults
+// in Config.xcconfig. Leave values blank to force MockListingRepository.
 
 SUPABASE_URL = https://YOUR_PROJECT_REF.supabase.co
 SUPABASE_PUBLISHABLE_KEY = YOUR_SUPABASE_PUBLISHABLE_KEY

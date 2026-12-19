@@ -10,6 +10,8 @@ struct MessagesView: View {
             )
             .ironScreenBackground()
             .navigationTitle("Messages")
+            .toolbarBackground(Theme.surface, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
         }
     }
 }

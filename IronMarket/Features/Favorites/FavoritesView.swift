@@ -10,6 +10,8 @@ struct FavoritesView: View {
             )
             .ironScreenBackground()
             .navigationTitle("Favorites")
+            .toolbarBackground(Theme.surface, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
         }
     }
 }

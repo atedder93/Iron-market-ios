@@ -23,5 +23,8 @@ struct RootTabView: View {
                     Label("Account", systemImage: "person")
                 }
         }
+        .tint(Theme.accent)
+        .toolbarBackground(Theme.surface, for: .tabBar)
+        .toolbarBackground(.visible, for: .tabBar)
     }
 }
